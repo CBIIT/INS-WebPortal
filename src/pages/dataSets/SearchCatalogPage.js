@@ -7,6 +7,7 @@ import PageInfo from './PageInfo';
 import Filters from './Filters';
 import SearchResult from './SearchResult';
 import SearchRulesTooltip from '../../components/SearchRulesTooltip';
+import { normalizeSearchText } from '../../utils/searchText';
 import './searchCatalogPage.css';
 
 const useSearchParams = () => {
@@ -115,7 +116,7 @@ const SearchCatalogPage = ({
       options.sortOrder = query.get('sortOrder').trim();
     }
 
-    onLoadFromUrlQuery(searchTerm, options).catch((error) => {
+    onLoadFromUrlQuery(normalizeSearchText(searchTerm), options).catch((error) => {
       console.error(`Loading search from URL query failed: ${error}`);
     });
   }, [query.toString()]);
@@ -140,7 +141,7 @@ const SearchCatalogPage = ({
   };
 
   const handleSearchSubmit = () => {
-    const normalizedSearchText = searchText.replace("'", '').replace(/[^a-zA-Z0-9 ]/g, ' ').trim();
+    const normalizedSearchText = normalizeSearchText(searchText);
     const queryStr = replaceQueryStr(query, normalizedSearchText);
     history.push(`/datasets?${queryStr}`);
     onStartFullTextSearch(normalizedSearchText);
