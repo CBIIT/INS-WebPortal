@@ -6,6 +6,7 @@ import PageInfo from './PageInfo';
 import Filters from './Filters';
 import SearchResult from './SearchResult';
 import SearchRulesTooltip from '../../components/SearchRulesTooltip';
+import { normalizeSearchText } from '../../utils/searchText';
 import './ResourcesView.css';
 
 const useSearchParams = () => {
@@ -16,7 +17,7 @@ const useSearchParams = () => {
 const replaceQueryStr = (query, searchText) => {
   let str = '';
   if (searchText.trim() !== '') {
-    str += `&search_text=${searchText.replace("'", '').replace(/[^a-zA-Z0-9 ]/g, ' ').trim()}`;
+    str += `&search_text=${searchText}`;
   }
   if (query.get('filterByResearchArea')) {
     str += `&filterByResearchArea=${query.get('filterByResearchArea')}`;
@@ -114,7 +115,7 @@ const SearchCatalogPage = ({
       options.sortOrder = query.get('sortOrder').trim();
     }
 
-    onLoadFromUrlQuery(searchTerm, options).catch((error) => {
+    onLoadFromUrlQuery(normalizeSearchText(searchTerm), options).catch((error) => {
       console.error(`Loading search from URL query failed: ${error}`);
     });
   }, [query.toString()]);
@@ -138,16 +139,15 @@ const SearchCatalogPage = ({
     onBubbleResourcesRemoveClick();
   };
 
-  const handleSearchBoxKeyPress = () => {
-    const queryStr = replaceQueryStr(query, searchText);
+  const handleSearchSubmit = () => {
+    const normalizedSearchText = normalizeSearchText(searchText);
+    const queryStr = replaceQueryStr(query, normalizedSearchText);
     history.push(`/resources?${queryStr}`);
-    onStartFullTextSearch(searchText);
+    onStartFullTextSearch(normalizedSearchText);
   };
 
-  const handleSearchSubmit = () => {
-    const queryStr = replaceQueryStr(query, searchText);
-    history.push(`/resources?${queryStr}`);
-    onStartFullTextSearch(searchText);
+  const handleSearchBoxKeyPress = () => {
+    handleSearchSubmit();
   };
 
   const handleSearchTextInputChange = (keyword) => {

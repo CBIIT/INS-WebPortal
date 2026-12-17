@@ -26,11 +26,11 @@ const ScrollToTop = () => {
   return null;
 };
 
-const Layout = ({ classes, isSidebarOpened }) => {
-  const {
-    MixedRoute, PrivateRoute,
-  } = AuthenticationMiddlewareGenerator(AUTH_MIDDLEWARE_CONFIG);
+// Keep route component identities stable so parent updates preserve page input.
+const { MixedRoute, PrivateRoute } = AuthenticationMiddlewareGenerator(AUTH_MIDDLEWARE_CONFIG);
 
+// eslint-disable-next-line arrow-body-style
+const Layout = ({ classes, isSidebarOpened }) => {
   return (
     <>
       <CssBaseline />

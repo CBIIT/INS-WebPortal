@@ -1,6 +1,7 @@
 import React from 'react';
 import { InputGroup, FormControl, Button } from 'react-bootstrap';
 import styled from 'styled-components';
+import { getSearchableText } from '../../../utils/searchText';
 import xIcon from '../../../assets/img/xmark-solid.svg';
 import SearchIconImg from '../../../assets/icons/search.svg';
 import CloseIconImg from '../../../assets/icons/close.svg';
@@ -131,20 +132,6 @@ const SearchBoxArea = styled.div`
 const SelectionBubbleArea = styled.div`
   width: 50%;
 `;
-
-const getSearchableText = (searchString) => {
-  const termArr = searchString ? searchString.trim().split(' ') : [];
-  const result = [];
-  termArr.forEach((term) => {
-    if (term) {
-      const t = term.trim();
-      if (t.length > 2) {
-        result.push(t);
-      }
-    }
-  });
-  return result.length === 0 ? '' : result.join(' ');
-};
 
 const SearchBox = ({
   searchText,
